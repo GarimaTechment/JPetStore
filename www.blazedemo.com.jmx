@@ -1,0 +1,963 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan jmeter="5.6.3" properties="5.0" version="1.2">
+   <hashTree>
+      <TestPlan enabled="true"
+                guiclass="TestPlanGui"
+                testclass="TestPlanGui"
+                testname="Test Plan">
+         <boolProp name="TestPlan.functional_mode">false</boolProp>
+         <boolProp name="TestPlan.tearDown_on_shutdown">false</boolProp>
+         <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+         <elementProp elementType="Arguments"
+                      enabled="true"
+                      guiclass="ArgumentsPanel"
+                      name="TestPlan.user_defined_variables"
+                      testclass="Arguments"
+                      testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+         </elementProp>
+         <stringProp name="TestPlan.comments">This test plan was created by io.github.vdaburon:har-to-jmeter-convertor Version 10.0</stringProp>
+         <stringProp name="TestPlan.user_define_classpath"/>
+      </TestPlan>
+      <hashTree>
+         <ThreadGroup enabled="true"
+                      guiclass="ThreadGroupGui"
+                      testclass="ThreadGroup"
+                      testname="Thead Group HAR Imported">
+            <stringProp name="ThreadGroup.num_threads">1</stringProp>
+            <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+            <elementProp elementType="LoopController"
+                         enabled="true"
+                         guiclass="LoopControlPanel"
+                         name="ThreadGroup.main_controller"
+                         testclass="LoopController"
+                         testname="">
+               <stringProp name="LoopController.loops">1</stringProp>
+               <boolProp name="LoopController.continue_forever">false</boolProp>
+            </elementProp>
+            <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+            <boolProp name="ThreadGroup.delayedStart">false</boolProp>
+            <boolProp name="ThreadGroup.scheduler">false</boolProp>
+            <stringProp name="ThreadGroup.duration"/>
+            <stringProp name="ThreadGroup.delay"/>
+            <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+         </ThreadGroup>
+         <hashTree>
+            <Arguments enabled="true"
+                       guiclass="ArgumentsPanel"
+                       testclass="Arguments"
+                       testname="User Defined Variables">
+               <collectionProp name="Arguments.arguments">
+                  <elementProp elementType="Argument" name="V_SCHEME">
+                     <stringProp name="Argument.name">V_SCHEME</stringProp>
+                     <stringProp name="Argument.value">https</stringProp>
+                     <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                  <elementProp elementType="Argument" name="V_HOST">
+                     <stringProp name="Argument.name">V_HOST</stringProp>
+                     <stringProp name="Argument.value">www.blazedemo.com</stringProp>
+                     <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                  <elementProp elementType="Argument" name="V_PORT">
+                     <stringProp name="Argument.name">V_PORT</stringProp>
+                     <stringProp name="Argument.value">443</stringProp>
+                     <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+               </collectionProp>
+            </Arguments>
+            <hashTree/>
+            <ConfigTestElement enabled="true"
+                               guiclass="HttpDefaultsGui"
+                               testclass="ConfigTestElement"
+                               testname="HTTP Request Defaults">
+               <elementProp elementType="Arguments"
+                            enabled="true"
+                            guiclass="HTTPArgumentsPanel"
+                            name="HTTPsampler.Arguments"
+                            testclass="Arguments"
+                            testname="User Defined Variables"/>
+               <collectionProp name="Arguments.arguments"/>
+               <stringProp name="HTTPSampler.domain">${V_HOST}</stringProp>
+               <stringProp name="HTTPSampler.port">${V_PORT}</stringProp>
+               <stringProp name="HTTPSampler.protocol">${V_SCHEME}</stringProp>
+               <stringProp name="HTTPSampler.contentEncoding"/>
+               <stringProp name="HTTPSampler.path"/>
+               <stringProp name="HTTPSampler.concurrentPool">6</stringProp>
+               <stringProp name="HTTPSampler.connect_timeout"/>
+               <stringProp name="HTTPSampler.response_timeout"/>
+            </ConfigTestElement>
+            <hashTree/>
+            <CookieManager enabled="true"
+                           guiclass="CookiePanel"
+                           testclass="CookieManager"
+                           testname="HTTP Cookie Manager">
+               <collectionProp name="CookieManager.cookies"/>
+               <boolProp name="CookieManager.clearEachIteration">true</boolProp>
+               <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
+            </CookieManager>
+            <hashTree/>
+            <CacheManager enabled="true"
+                          guiclass="CacheManagerGui"
+                          testclass="CacheManager"
+                          testname="HTTP Cache Manager">
+               <boolProp name="clearEachIteration">true</boolProp>
+               <boolProp name="useExpires">true</boolProp>
+               <boolProp name="CacheManager.controlledByThread">false</boolProp>
+            </CacheManager>
+            <hashTree/>
+            <TransactionController enabled="true"
+                                   guiclass="TransactionControllerGui"
+                                   testclass="TransactionController"
+                                   testname="PAGE_01 - /">
+               <boolProp name="TransactionController.parent">false</boolProp>
+               <boolProp name="TransactionController.includeTimers">false</boolProp>
+            </TransactionController>
+            <hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="001 /">
+                  <stringProp name="HTTPSampler.domain"/>
+                  <stringProp name="HTTPSampler.port"/>
+                  <stringProp name="HTTPSampler.protocol"/>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/</stringProp>
+                  <stringProp name="HTTPSampler.method">GET</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments"/>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="accept">
+                           <stringProp name="Header.name">accept</stringProp>
+                           <stringProp name="Header.value">text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-encoding">
+                           <stringProp name="Header.name">accept-encoding</stringProp>
+                           <stringProp name="Header.value">gzip, deflate, br, zstd</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-language">
+                           <stringProp name="Header.name">accept-language</stringProp>
+                           <stringProp name="Header.value">en-GB,en-US;q=0.9,en;q=0.8</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="cache-control">
+                           <stringProp name="Header.name">cache-control</stringProp>
+                           <stringProp name="Header.value">max-age=0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="priority">
+                           <stringProp name="Header.name">priority</stringProp>
+                           <stringProp name="Header.value">u=0, i</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua">
+                           <stringProp name="Header.name">sec-ch-ua</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-arch">
+                           <stringProp name="Header.name">sec-ch-ua-arch</stringProp>
+                           <stringProp name="Header.value">"arm"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-bitness">
+                           <stringProp name="Header.name">sec-ch-ua-bitness</stringProp>
+                           <stringProp name="Header.value">"64"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-full-version-list">
+                           <stringProp name="Header.name">sec-ch-ua-full-version-list</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147.0.7727.117", "Not.A/Brand";v="8.0.0.0", "Chromium";v="147.0.7727.117"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-mobile">
+                           <stringProp name="Header.name">sec-ch-ua-mobile</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-model">
+                           <stringProp name="Header.name">sec-ch-ua-model</stringProp>
+                           <stringProp name="Header.value">""</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform">
+                           <stringProp name="Header.name">sec-ch-ua-platform</stringProp>
+                           <stringProp name="Header.value">"macOS"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform-version">
+                           <stringProp name="Header.name">sec-ch-ua-platform-version</stringProp>
+                           <stringProp name="Header.value">"26.3.1"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-wow64">
+                           <stringProp name="Header.name">sec-ch-ua-wow64</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-dest">
+                           <stringProp name="Header.name">sec-fetch-dest</stringProp>
+                           <stringProp name="Header.value">document</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-mode">
+                           <stringProp name="Header.name">sec-fetch-mode</stringProp>
+                           <stringProp name="Header.value">navigate</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-site">
+                           <stringProp name="Header.name">sec-fetch-site</stringProp>
+                           <stringProp name="Header.value">none</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-user">
+                           <stringProp name="Header.name">sec-fetch-user</stringProp>
+                           <stringProp name="Header.value">?1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="upgrade-insecure-requests">
+                           <stringProp name="Header.name">upgrade-insecure-requests</stringProp>
+                           <stringProp name="Header.value">1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="user-agent">
+                           <stringProp name="Header.name">user-agent</stringProp>
+                           <stringProp name="Header.value">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36</stringProp>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="002 /ajax/libs/jquery/2.0.0/jquery.min.js">
+                  <stringProp name="HTTPSampler.domain">ajax.googleapis.com</stringProp>
+                  <stringProp name="HTTPSampler.port">80</stringProp>
+                  <stringProp name="HTTPSampler.protocol">http</stringProp>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/ajax/libs/jquery/2.0.0/jquery.min.js</stringProp>
+                  <stringProp name="HTTPSampler.method">GET</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments"/>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="Referer">
+                           <stringProp name="Header.name">Referer</stringProp>
+                           <stringProp name="Header.value"/>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+            </hashTree>
+            <TestAction enabled="true"
+                        guiclass="TestActionGui"
+                        testclass="TestAction"
+                        testname="Flow Control Action PAUSE">
+               <intProp name="ActionProcessor.action">1</intProp>
+               <intProp name="ActionProcessor.target">0</intProp>
+               <stringProp name="ActionProcessor.duration">10244</stringProp>
+            </TestAction>
+            <hashTree/>
+            <TransactionController enabled="true"
+                                   guiclass="TransactionControllerGui"
+                                   testclass="TransactionController"
+                                   testname="PAGE_02 - /reserve.php">
+               <boolProp name="TransactionController.parent">false</boolProp>
+               <boolProp name="TransactionController.includeTimers">false</boolProp>
+            </TransactionController>
+            <hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="003 /reserve.php">
+                  <stringProp name="HTTPSampler.domain"/>
+                  <stringProp name="HTTPSampler.port"/>
+                  <stringProp name="HTTPSampler.protocol"/>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/reserve.php</stringProp>
+                  <stringProp name="HTTPSampler.method">POST</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments">
+                        <elementProp elementType="HTTPArgument" name="fromPort">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">fromPort</stringProp>
+                           <stringProp name="Argument.value">Boston</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="toPort">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">toPort</stringProp>
+                           <stringProp name="Argument.value">Rome</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                     </collectionProp>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="accept">
+                           <stringProp name="Header.name">accept</stringProp>
+                           <stringProp name="Header.value">text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-encoding">
+                           <stringProp name="Header.name">accept-encoding</stringProp>
+                           <stringProp name="Header.value">gzip, deflate, br, zstd</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-language">
+                           <stringProp name="Header.name">accept-language</stringProp>
+                           <stringProp name="Header.value">en-GB,en-US;q=0.9,en;q=0.8</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="cache-control">
+                           <stringProp name="Header.name">cache-control</stringProp>
+                           <stringProp name="Header.value">max-age=0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="content-type">
+                           <stringProp name="Header.name">content-type</stringProp>
+                           <stringProp name="Header.value">application/x-www-form-urlencoded</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="origin">
+                           <stringProp name="Header.name">origin</stringProp>
+                           <stringProp name="Header.value">https://www.blazedemo.com</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="priority">
+                           <stringProp name="Header.name">priority</stringProp>
+                           <stringProp name="Header.value">u=0, i</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="referer">
+                           <stringProp name="Header.name">referer</stringProp>
+                           <stringProp name="Header.value">https://www.blazedemo.com/</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua">
+                           <stringProp name="Header.name">sec-ch-ua</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-arch">
+                           <stringProp name="Header.name">sec-ch-ua-arch</stringProp>
+                           <stringProp name="Header.value">"arm"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-bitness">
+                           <stringProp name="Header.name">sec-ch-ua-bitness</stringProp>
+                           <stringProp name="Header.value">"64"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-full-version-list">
+                           <stringProp name="Header.name">sec-ch-ua-full-version-list</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147.0.7727.117", "Not.A/Brand";v="8.0.0.0", "Chromium";v="147.0.7727.117"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-mobile">
+                           <stringProp name="Header.name">sec-ch-ua-mobile</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-model">
+                           <stringProp name="Header.name">sec-ch-ua-model</stringProp>
+                           <stringProp name="Header.value">""</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform">
+                           <stringProp name="Header.name">sec-ch-ua-platform</stringProp>
+                           <stringProp name="Header.value">"macOS"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform-version">
+                           <stringProp name="Header.name">sec-ch-ua-platform-version</stringProp>
+                           <stringProp name="Header.value">"26.3.1"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-wow64">
+                           <stringProp name="Header.name">sec-ch-ua-wow64</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-dest">
+                           <stringProp name="Header.name">sec-fetch-dest</stringProp>
+                           <stringProp name="Header.value">document</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-mode">
+                           <stringProp name="Header.name">sec-fetch-mode</stringProp>
+                           <stringProp name="Header.value">navigate</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-site">
+                           <stringProp name="Header.name">sec-fetch-site</stringProp>
+                           <stringProp name="Header.value">same-origin</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-user">
+                           <stringProp name="Header.name">sec-fetch-user</stringProp>
+                           <stringProp name="Header.value">?1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="upgrade-insecure-requests">
+                           <stringProp name="Header.name">upgrade-insecure-requests</stringProp>
+                           <stringProp name="Header.value">1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="user-agent">
+                           <stringProp name="Header.name">user-agent</stringProp>
+                           <stringProp name="Header.value">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36</stringProp>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="004 /ajax/libs/jquery/2.0.0/jquery.min.js">
+                  <stringProp name="HTTPSampler.domain">ajax.googleapis.com</stringProp>
+                  <stringProp name="HTTPSampler.port">80</stringProp>
+                  <stringProp name="HTTPSampler.protocol">http</stringProp>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/ajax/libs/jquery/2.0.0/jquery.min.js</stringProp>
+                  <stringProp name="HTTPSampler.method">GET</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments"/>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="Referer">
+                           <stringProp name="Header.name">Referer</stringProp>
+                           <stringProp name="Header.value"/>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+            </hashTree>
+            <TestAction enabled="true"
+                        guiclass="TestActionGui"
+                        testclass="TestAction"
+                        testname="Flow Control Action PAUSE">
+               <intProp name="ActionProcessor.action">1</intProp>
+               <intProp name="ActionProcessor.target">0</intProp>
+               <stringProp name="ActionProcessor.duration">2766</stringProp>
+            </TestAction>
+            <hashTree/>
+            <TransactionController enabled="true"
+                                   guiclass="TransactionControllerGui"
+                                   testclass="TransactionController"
+                                   testname="PAGE_03 - /purchase.php">
+               <boolProp name="TransactionController.parent">false</boolProp>
+               <boolProp name="TransactionController.includeTimers">false</boolProp>
+            </TransactionController>
+            <hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="005 /purchase.php">
+                  <stringProp name="HTTPSampler.domain"/>
+                  <stringProp name="HTTPSampler.port"/>
+                  <stringProp name="HTTPSampler.protocol"/>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/purchase.php</stringProp>
+                  <stringProp name="HTTPSampler.method">POST</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments">
+                        <elementProp elementType="HTTPArgument" name="flight">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">flight</stringProp>
+                           <stringProp name="Argument.value">43</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="price">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">price</stringProp>
+                           <stringProp name="Argument.value">472.56</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="airline">
+                           <boolProp name="HTTPArgument.always_encode">true</boolProp>
+                           <stringProp name="Argument.name">airline</stringProp>
+                           <stringProp name="Argument.value">Virgin+America</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="fromPort">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">fromPort</stringProp>
+                           <stringProp name="Argument.value">Boston</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="toPort">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">toPort</stringProp>
+                           <stringProp name="Argument.value">Rome</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                     </collectionProp>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="accept">
+                           <stringProp name="Header.name">accept</stringProp>
+                           <stringProp name="Header.value">text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-encoding">
+                           <stringProp name="Header.name">accept-encoding</stringProp>
+                           <stringProp name="Header.value">gzip, deflate, br, zstd</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-language">
+                           <stringProp name="Header.name">accept-language</stringProp>
+                           <stringProp name="Header.value">en-GB,en-US;q=0.9,en;q=0.8</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="cache-control">
+                           <stringProp name="Header.name">cache-control</stringProp>
+                           <stringProp name="Header.value">max-age=0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="content-type">
+                           <stringProp name="Header.name">content-type</stringProp>
+                           <stringProp name="Header.value">application/x-www-form-urlencoded</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="origin">
+                           <stringProp name="Header.name">origin</stringProp>
+                           <stringProp name="Header.value">https://www.blazedemo.com</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="priority">
+                           <stringProp name="Header.name">priority</stringProp>
+                           <stringProp name="Header.value">u=0, i</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="referer">
+                           <stringProp name="Header.name">referer</stringProp>
+                           <stringProp name="Header.value">https://www.blazedemo.com/reserve.php</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua">
+                           <stringProp name="Header.name">sec-ch-ua</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-arch">
+                           <stringProp name="Header.name">sec-ch-ua-arch</stringProp>
+                           <stringProp name="Header.value">"arm"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-bitness">
+                           <stringProp name="Header.name">sec-ch-ua-bitness</stringProp>
+                           <stringProp name="Header.value">"64"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-full-version-list">
+                           <stringProp name="Header.name">sec-ch-ua-full-version-list</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147.0.7727.117", "Not.A/Brand";v="8.0.0.0", "Chromium";v="147.0.7727.117"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-mobile">
+                           <stringProp name="Header.name">sec-ch-ua-mobile</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-model">
+                           <stringProp name="Header.name">sec-ch-ua-model</stringProp>
+                           <stringProp name="Header.value">""</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform">
+                           <stringProp name="Header.name">sec-ch-ua-platform</stringProp>
+                           <stringProp name="Header.value">"macOS"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform-version">
+                           <stringProp name="Header.name">sec-ch-ua-platform-version</stringProp>
+                           <stringProp name="Header.value">"26.3.1"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-wow64">
+                           <stringProp name="Header.name">sec-ch-ua-wow64</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-dest">
+                           <stringProp name="Header.name">sec-fetch-dest</stringProp>
+                           <stringProp name="Header.value">document</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-mode">
+                           <stringProp name="Header.name">sec-fetch-mode</stringProp>
+                           <stringProp name="Header.value">navigate</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-site">
+                           <stringProp name="Header.name">sec-fetch-site</stringProp>
+                           <stringProp name="Header.value">same-origin</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-user">
+                           <stringProp name="Header.name">sec-fetch-user</stringProp>
+                           <stringProp name="Header.value">?1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="upgrade-insecure-requests">
+                           <stringProp name="Header.name">upgrade-insecure-requests</stringProp>
+                           <stringProp name="Header.value">1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="user-agent">
+                           <stringProp name="Header.name">user-agent</stringProp>
+                           <stringProp name="Header.value">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36</stringProp>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="006 /ajax/libs/jquery/2.0.0/jquery.min.js">
+                  <stringProp name="HTTPSampler.domain">ajax.googleapis.com</stringProp>
+                  <stringProp name="HTTPSampler.port">80</stringProp>
+                  <stringProp name="HTTPSampler.protocol">http</stringProp>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/ajax/libs/jquery/2.0.0/jquery.min.js</stringProp>
+                  <stringProp name="HTTPSampler.method">GET</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments"/>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="Referer">
+                           <stringProp name="Header.name">Referer</stringProp>
+                           <stringProp name="Header.value"/>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+            </hashTree>
+            <TestAction enabled="true"
+                        guiclass="TestActionGui"
+                        testclass="TestAction"
+                        testname="Flow Control Action PAUSE">
+               <intProp name="ActionProcessor.action">1</intProp>
+               <intProp name="ActionProcessor.target">0</intProp>
+               <stringProp name="ActionProcessor.duration">16463</stringProp>
+            </TestAction>
+            <hashTree/>
+            <TransactionController enabled="true"
+                                   guiclass="TransactionControllerGui"
+                                   testclass="TransactionController"
+                                   testname="PAGE_04 - /confirmation.php">
+               <boolProp name="TransactionController.parent">false</boolProp>
+               <boolProp name="TransactionController.includeTimers">false</boolProp>
+            </TransactionController>
+            <hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="007 /confirmation.php">
+                  <stringProp name="HTTPSampler.domain"/>
+                  <stringProp name="HTTPSampler.port"/>
+                  <stringProp name="HTTPSampler.protocol"/>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/confirmation.php</stringProp>
+                  <stringProp name="HTTPSampler.method">POST</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments">
+                        <elementProp elementType="HTTPArgument" name="_token">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">_token</stringProp>
+                           <stringProp name="Argument.value"/>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="inputName">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">inputName</stringProp>
+                           <stringProp name="Argument.value">t</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="address">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">address</stringProp>
+                           <stringProp name="Argument.value">b</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="city">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">city</stringProp>
+                           <stringProp name="Argument.value">n</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="state">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">state</stringProp>
+                           <stringProp name="Argument.value">n</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="zipCode">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">zipCode</stringProp>
+                           <stringProp name="Argument.value"/>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="cardType">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">cardType</stringProp>
+                           <stringProp name="Argument.value">visa</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="creditCardNumber">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">creditCardNumber</stringProp>
+                           <stringProp name="Argument.value"/>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="creditCardMonth">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">creditCardMonth</stringProp>
+                           <stringProp name="Argument.value">11</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="creditCardYear">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">creditCardYear</stringProp>
+                           <stringProp name="Argument.value">2017</stringProp>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                        <elementProp elementType="HTTPArgument" name="nameOnCard">
+                           <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                           <stringProp name="Argument.name">nameOnCard</stringProp>
+                           <stringProp name="Argument.value"/>
+                           <stringProp name="Argument.metadata">=</stringProp>
+                           <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                        </elementProp>
+                     </collectionProp>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="accept">
+                           <stringProp name="Header.name">accept</stringProp>
+                           <stringProp name="Header.value">text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-encoding">
+                           <stringProp name="Header.name">accept-encoding</stringProp>
+                           <stringProp name="Header.value">gzip, deflate, br, zstd</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="accept-language">
+                           <stringProp name="Header.name">accept-language</stringProp>
+                           <stringProp name="Header.value">en-GB,en-US;q=0.9,en;q=0.8</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="cache-control">
+                           <stringProp name="Header.name">cache-control</stringProp>
+                           <stringProp name="Header.value">max-age=0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="content-type">
+                           <stringProp name="Header.name">content-type</stringProp>
+                           <stringProp name="Header.value">application/x-www-form-urlencoded</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="origin">
+                           <stringProp name="Header.name">origin</stringProp>
+                           <stringProp name="Header.value">https://www.blazedemo.com</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="priority">
+                           <stringProp name="Header.name">priority</stringProp>
+                           <stringProp name="Header.value">u=0, i</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="referer">
+                           <stringProp name="Header.name">referer</stringProp>
+                           <stringProp name="Header.value">https://www.blazedemo.com/purchase.php</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua">
+                           <stringProp name="Header.name">sec-ch-ua</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147", "Not.A/Brand";v="8", "Chromium";v="147"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-arch">
+                           <stringProp name="Header.name">sec-ch-ua-arch</stringProp>
+                           <stringProp name="Header.value">"arm"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-bitness">
+                           <stringProp name="Header.name">sec-ch-ua-bitness</stringProp>
+                           <stringProp name="Header.value">"64"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-full-version-list">
+                           <stringProp name="Header.name">sec-ch-ua-full-version-list</stringProp>
+                           <stringProp name="Header.value">"Google Chrome";v="147.0.7727.117", "Not.A/Brand";v="8.0.0.0", "Chromium";v="147.0.7727.117"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-mobile">
+                           <stringProp name="Header.name">sec-ch-ua-mobile</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-model">
+                           <stringProp name="Header.name">sec-ch-ua-model</stringProp>
+                           <stringProp name="Header.value">""</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform">
+                           <stringProp name="Header.name">sec-ch-ua-platform</stringProp>
+                           <stringProp name="Header.value">"macOS"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-platform-version">
+                           <stringProp name="Header.name">sec-ch-ua-platform-version</stringProp>
+                           <stringProp name="Header.value">"26.3.1"</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-ch-ua-wow64">
+                           <stringProp name="Header.name">sec-ch-ua-wow64</stringProp>
+                           <stringProp name="Header.value">?0</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-dest">
+                           <stringProp name="Header.name">sec-fetch-dest</stringProp>
+                           <stringProp name="Header.value">document</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-mode">
+                           <stringProp name="Header.name">sec-fetch-mode</stringProp>
+                           <stringProp name="Header.value">navigate</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-site">
+                           <stringProp name="Header.name">sec-fetch-site</stringProp>
+                           <stringProp name="Header.value">same-origin</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="sec-fetch-user">
+                           <stringProp name="Header.name">sec-fetch-user</stringProp>
+                           <stringProp name="Header.value">?1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="upgrade-insecure-requests">
+                           <stringProp name="Header.name">upgrade-insecure-requests</stringProp>
+                           <stringProp name="Header.value">1</stringProp>
+                        </elementProp>
+                        <elementProp elementType="Header" name="user-agent">
+                           <stringProp name="Header.name">user-agent</stringProp>
+                           <stringProp name="Header.value">Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36</stringProp>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+               <HTTPSamplerProxy enabled="true"
+                                 guiclass="HttpTestSampleGui"
+                                 testclass="HTTPSamplerProxy"
+                                 testname="008 /ajax/libs/jquery/2.0.0/jquery.min.js">
+                  <stringProp name="HTTPSampler.domain">ajax.googleapis.com</stringProp>
+                  <stringProp name="HTTPSampler.port">80</stringProp>
+                  <stringProp name="HTTPSampler.protocol">http</stringProp>
+                  <stringProp name="HTTPSampler.contentEncoding"/>
+                  <stringProp name="HTTPSampler.path">/ajax/libs/jquery/2.0.0/jquery.min.js</stringProp>
+                  <stringProp name="HTTPSampler.method">GET</stringProp>
+                  <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+                  <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+                  <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+                  <stringProp name="HTTPSampler.embedded_url_re"/>
+                  <stringProp name="HTTPSampler.connect_timeout"/>
+                  <stringProp name="HTTPSampler.response_timeout"/>
+                  <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+                  <elementProp elementType="Arguments"
+                               enabled="true"
+                               guiclass="HTTPArgumentsPanel"
+                               name="HTTPsampler.Arguments"
+                               testclass="Arguments">
+                     <collectionProp name="Arguments.arguments"/>
+                  </elementProp>
+               </HTTPSamplerProxy>
+               <hashTree>
+                  <HeaderManager enabled="true"
+                                 guiclass="HeaderPanel"
+                                 testclass="HeaderManager"
+                                 testname="HTTP Header Manager">
+                     <collectionProp name="HeaderManager.headers">
+                        <elementProp elementType="Header" name="Referer">
+                           <stringProp name="Header.name">Referer</stringProp>
+                           <stringProp name="Header.value"/>
+                        </elementProp>
+                     </collectionProp>
+                  </HeaderManager>
+                  <hashTree/>
+               </hashTree>
+            </hashTree>
+         </hashTree>
+      </hashTree>
+   </hashTree>
+</jmeterTestPlan>

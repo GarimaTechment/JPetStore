@@ -1,0 +1,6 @@
+1777294194996,9,HTTP Request 1,Non HTTP response code: java.net.UnknownHostException,"Non HTTP response message: www.blaxedemo.com: nodename nor servname provided, or not known",Thread Group 1-1,text,false,,2525,0,1,1,https://www.blaxedemo.com/,0,0,9
+1777294195012,0,HTTP Request 2,Non HTTP response code: java.net.UnknownHostException,Non HTTP response message: www.blaxedemo.com,Thread Group 1-1,text,false,,2139,0,1,1,https://www.blaxedemo.com/,0,0,0
+1777294195012,1,HTTP Request 3,Non HTTP response code: java.net.UnknownHostException,Non HTTP response message: www.blaxedemo.com,Thread Group 1-1,text,false,,2139,0,1,1,https://www.blaxedemo.com/,0,0,1
+1777294269649,960,HTTP Request 1,200,OK,Thread Group 1-1,text,true,,4757,119,1,1,https://www.blazedemo.com/,952,0,463
+1777294270619,524,HTTP Request 2,200,OK,Thread Group 1-1,text,true,,4757,119,1,1,https://www.blazedemo.com/,515,0,0
+1777294271144,572,HTTP Request 3,200,OK,Thread Group 1-1,text,true,,4757,119,1,1,https://www.blazedemo.com/,561,0,0
